@@ -1,4 +1,4 @@
-import 'package:exercici2/src/screens/home_temp.dart';
+import 'package:exercici2/src/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() => runApp(const MyApp());
@@ -11,12 +11,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Components',
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text('Components'),
-        ),
-        body: HomePageTemp(),
-      )
+      home: HomePage(),
     );
-  }
+}
 }
