@@ -1,3 +1,6 @@
+import 'package:exercici2/src/providers/menu_provider.dart';
+import 'package:exercici2/src/screens/alert_screen.dart';
+import 'package:exercici2/src/utils/icona_string_util.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
@@ -13,11 +16,35 @@ class HomePage extends StatelessWidget {
 }
 
 Widget? _llista() {
-  return ListView(
-    children: _llistaElements(),
+  // menuProvider.CarregarDades().then((data) {});
+
+  return FutureBuilder(
+    future: menuProvider.CarregarDades(),
+    initialData: [],
+    builder: (context, AsyncSnapshot<List<dynamic>> snapshot) {
+      print('builder');
+      print(snapshot.data);
+      return ListView(
+        children: _llistaElements(context, snapshot.data),
+      );
+    }
   );
 }
 
-List<Widget> _llistaElements() {
-  return [];
+List<Widget> _llistaElements(BuildContext context, List<dynamic>? data) {
+  final List<Widget> elements = [];
+  data?.forEach((element) {
+      final widgetTemp = ListTile(
+        title: Text(element['texte']),
+        leading: getIcon(element['icona']),
+        trailing: Icon(Icons.keyboard_arrow_right, color: Colors.blue),
+        onTap: ()  {
+          Navigator.pushNamed(context, element['ruta']);
+        },
+      );
+      elements..add(widgetTemp)
+      ..add(Divider());
+    }
+  );
+  return elements;
 }
