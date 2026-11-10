@@ -3,8 +3,8 @@ import 'package:exercici2/src/screens/alert_screen.dart';
 import 'package:exercici2/src/utils/icona_string_util.dart';
 import 'package:flutter/material.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +38,7 @@ List<Widget> _llistaElements(BuildContext context, List<dynamic>? data) {
         title: Text(element['texte']),
         leading: getIcon(element['icona']),
         trailing: Icon(Icons.keyboard_arrow_right, color: Colors.blue),
-        onTap: ()  {
+        onTap: () {
           Navigator.pushNamed(context, element['ruta']);
         },
       );
