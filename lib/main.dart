@@ -1,8 +1,7 @@
 import 'package:exercici2/src/routes/routes.dart';
 import 'package:exercici2/src/screens/alert_screen.dart';
-import 'package:exercici2/src/screens/avatar_screen.dart';
-import 'package:exercici2/src/screens/home_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() => runApp(const MyApp());
 
@@ -12,9 +11,19 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: [
+        Locale('en', ''),
+        Locale('es', ''),
+      ],
+
       onGenerateRoute: (RouteSettings settings) {
         return MaterialPageRoute(
-          builder: (BuildContext context) => AlertPage()
+          builder: (BuildContext context) => AlertScreen(),
         );
       },
       debugShowCheckedModeBanner: false,
@@ -23,5 +32,5 @@ class MyApp extends StatelessWidget {
       initialRoute: '/',
       routes: getRoutes(),
     );
-}
+  }
 }
